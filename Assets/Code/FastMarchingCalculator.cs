@@ -24,7 +24,7 @@ internal class FastMarchingCalculator
     }
     internal void Run(float3 gridStart, NativeArrayReadOnly<TileCost> costGrid, int2 gridSize, float tileSize)
     {
-        if (!Input.GetMouseButton(0))
+        if (!Input.GetMouseButton(2))
             return;
 
         Goal = -1;
@@ -40,6 +40,9 @@ internal class FastMarchingCalculator
         }
 
         if(math.any(Goal < 0) | math.any(Goal >= gridSize))
+            return;
+
+        if (costGrid[Goal.y * gridSize.x + Goal.x].Equals(TileCost.UNWALKABLE))
             return;
 
         Version++;

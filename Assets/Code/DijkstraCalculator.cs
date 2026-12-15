@@ -24,7 +24,7 @@ internal class DijkstraCalculator
     }
     internal void Run(float3 gridStart, float tileSize, int2 gridSize, NativeArrayReadOnly<TileCost> costs)
     {
-        if (!Input.GetMouseButton(0))
+        if (!Input.GetMouseButton(2))
             return;
 
         Goal = -1;
@@ -40,6 +40,9 @@ internal class DijkstraCalculator
         }
 
         if (math.any(Goal < 0) | math.any(Goal >= gridSize))
+            return;
+
+        if (costs[Goal.y * gridSize.x + Goal.x].Equals(TileCost.UNWALKABLE))
             return;
 
         Version++;

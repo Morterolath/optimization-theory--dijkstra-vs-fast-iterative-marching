@@ -19,15 +19,15 @@ public class FMMTester : MonoBehaviour
     [SerializeField] float _costIncreaseThreshold;
 
     [Header("Operations")]
-    [SerializeField] DistanceAlgo Algorithm = DistanceAlgo.FastMarching;
+    [SerializeField] internal DistanceAlgo Algorithm = DistanceAlgo.FastMarching;
 
     [Header("VdbInput")]
-    [SerializeField] bool _debugCost;
-    [SerializeField] bool _debugWalkability;
-    [SerializeField] bool _debugGeodesicDistance;
+    [SerializeField] internal bool _debugCost;
+    [SerializeField] internal bool _debugWalkability;
+    [SerializeField] internal bool _debugGeodesicDistance;
     [SerializeField] float _geoCostDebugCutoff;
-    [SerializeField] bool _debugFlow;
-    [SerializeField] bool _debugPath;
+    [SerializeField] internal bool _debugFlow;
+    [SerializeField] internal bool _debugPath;
     [SerializeField] Material _gridLineMaterial;
     [SerializeField] Material _gridTerrainMaterial;
     [SerializeField] Material _costGridWalkabiltyMaterial;
@@ -63,6 +63,9 @@ public class FMMTester : MonoBehaviour
     {
         _gridSize = math.max(1, _gridSize);
         _gridTileSize = math.max(_gridTileSize, 0.1f);
+
+        Application.targetFrameRate = 165;
+        QualitySettings.vSyncCount = 1;
 
         GraphicsHelperTryInitializeProcedure.Run();
 
@@ -153,7 +156,7 @@ public class FMMTester : MonoBehaviour
 
         DrawGridVdbgMeshesProcedure.Run(_lineMeshes_gridVDbg.AsReadOnlySpan(), _terrainMesh_gridVDbg, _gridLineMaterial, _gridTerrainMaterial, _gridStartPosition);
 
-        DebugGoalsAndSources(_pointMesh, _goalPointMat, _sourcePointMat, _gridStartPosition, _gridTileSize, _goals, _sources);
+        //DebugGoalsAndSources(_pointMesh, _goalPointMat, _sourcePointMat, _gridStartPosition, _gridTileSize, _goals, _sources);
 
         //TestDistancError(_djkCalculator.DCosts, _gridData.CostGrid, _gridSize, _djkCalculator.Goal);
         /*
